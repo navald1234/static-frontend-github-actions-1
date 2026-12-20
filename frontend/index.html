@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval | Student Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8E%93</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">S</span>Student</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard" type="button">Dashboard</button>
+      <button class="nav-item" data-view="courses" type="button">Courses</button>
+      <button class="nav-item" data-view="assignments" type="button">Assignments</button>
+      <button class="nav-item" data-view="grades" type="button">Grades</button>
+      <button class="nav-item" data-view="attendance" type="button">Attendance</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item" style="opacity:.75" type="button">Settings</button>
+      <button class="nav-item" style="opacity:.75" type="button">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="bell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot"></span></div>
+      <div class="avatar" id="avatarInitial">N</div>
+      <span class="who" id="topName">Naval</span>
+    </div>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="view active">
+      <div class="hero">
+        <h1>Welcome back, <span id="greetName">Naval</span></h1>
+        <p>Here’s a quick look at where you stand across all six courses this semester.</p>
+      </div>
+
+      <form class="edit-panel" id="editForm">
+        <div class="field"><label for="nameInput">Name</label><input type="text" id="nameInput" value="Naval"></div>
+        <div class="field"><label for="cgpaInput">CGPA</label><input type="number" id="cgpaInput" value="8.6" step="0.1" min="0" max="10"></div>
+        <div class="field"><label for="attInput">Attendance %</label><input type="number" id="attInput" value="92" min="0" max="100"></div>
+        <button type="submit" class="btn-update">Update dashboard</button>
+      </form>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="stat-value" id="statCgpa">8.6</div><div class="stat-label">CGPA</div></div>
+        <div class="stat"><div class="stat-value" id="statAttendance">92%</div><div class="stat-label">Attendance</div></div>
+        <div class="stat"><div class="stat-value">3</div><div class="stat-label">Due this week</div></div>
+        <div class="stat"><div class="stat-value">6</div><div class="stat-label">Courses</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Score trend</h2>
+          <div class="chart">
+            <div class="bar-col"><span class="bar-val">74</span><div class="bar" style="--val:74"></div></div>
+            <div class="bar-col"><span class="bar-val">79</span><div class="bar" style="--val:79"></div></div>
+            <div class="bar-col"><span class="bar-val">77</span><div class="bar" style="--val:77"></div></div>
+            <div class="bar-col"><span class="bar-val">83</span><div class="bar" style="--val:83"></div></div>
+            <div class="bar-col"><span class="bar-val">86</span><div class="bar" style="--val:86"></div></div>
+            <div class="bar-col"><span class="bar-val">88</span><div class="bar" style="--val:88"></div></div>
+          </div>
+          <div class="chart-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        </div>
+        <div class="panel">
+          <h2>Up next</h2>
+          <div class="agenda-item"><div class="agenda-accent"></div><div class="agenda-text"><span class="course">Data Structures &amp; Algorithms</span>Assignment 4: Binary Trees</div><div class="agenda-due">Due tomorrow</div></div>
+          <div class="agenda-item"><div class="agenda-accent"></div><div class="agenda-text"><span class="course">Engineering Physics</span>Lab report: Optics</div><div class="agenda-due">Due in 3 days</div></div>
+          <div class="agenda-item"><div class="agenda-accent"></div><div class="agenda-text"><span class="course">Technical English</span>Essay draft</div><div class="agenda-due">Due in 5 days</div></div>
+          <div class="agenda-item"><div class="agenda-accent"></div><div class="agenda-text"><span class="course">Engineering Chemistry</span>Quiz 2</div><div class="agenda-due">Due in 6 days</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="block-title">Course progress</h2>
+        <p class="block-sub">Syllabus covered so far in each course.</p>
+        <div class="progress-row"><div class="progress-name">Data Structures &amp; Algorithms</div><div class="progress-track"><div class="progress-fill" style="width:90%"></div></div><div class="progress-pct">90%</div></div>
+        <div class="progress-row"><div class="progress-name">Engineering Physics</div><div class="progress-track"><div class="progress-fill" style="width:75%"></div></div><div class="progress-pct">75%</div></div>
+        <div class="progress-row"><div class="progress-name">Computer Networks</div><div class="progress-track"><div class="progress-fill" style="width:82%"></div></div><div class="progress-pct">82%</div></div>
+        <div class="progress-row"><div class="progress-name">Technical English</div><div class="progress-track"><div class="progress-fill" style="width:88%"></div></div><div class="progress-pct">88%</div></div>
+        <div class="progress-row"><div class="progress-name">Engineering Chemistry</div><div class="progress-track"><div class="progress-fill" style="width:70%"></div></div><div class="progress-pct">70%</div></div>
+        <div class="progress-row"><div class="progress-name">Discrete Mathematics</div><div class="progress-track"><div class="progress-fill" style="width:85%"></div></div><div class="progress-pct">85%</div></div>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="view">
+      <h1 class="block-title" style="font-size:1.4rem">Courses</h1>
+      <p class="block-sub">The six courses you’re enrolled in this semester, with instructor and progress.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Course</th><th>Instructor</th><th>Credits</th><th>Progress</th></tr></thead>
+        <tbody>
+          <tr><td>Data Structures &amp; Algorithms</td><td>Dr. Mehta</td><td>4</td><td><span class="mini-track"><span class="mini-fill" style="width:90%"></span></span>90%</td></tr>
+          <tr><td>Engineering Physics</td><td>Prof. Iyer</td><td>3</td><td><span class="mini-track"><span class="mini-fill" style="width:75%"></span></span>75%</td></tr>
+          <tr><td>Computer Networks</td><td>Dr. Shinde</td><td>4</td><td><span class="mini-track"><span class="mini-fill" style="width:82%"></span></span>82%</td></tr>
+          <tr><td>Technical English</td><td>Prof. Nair</td><td>2</td><td><span class="mini-track"><span class="mini-fill" style="width:88%"></span></span>88%</td></tr>
+          <tr><td>Engineering Chemistry</td><td>Dr. Deshpande</td><td>3</td><td><span class="mini-track"><span class="mini-fill" style="width:70%"></span></span>70%</td></tr>
+          <tr><td>Discrete Mathematics</td><td>Prof. Rao</td><td>4</td><td><span class="mini-track"><span class="mini-fill" style="width:85%"></span></span>85%</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- Assignments -->
+    <section id="assignments" class="view">
+      <h1 class="block-title" style="font-size:1.4rem">Assignments</h1>
+      <p class="block-sub">Work due soon, and what’s already been graded.</p>
+      <div class="assign-list">
+        <div class="assign-row"><div class="assign-text"><span class="course">Data Structures &amp; Algorithms</span>Assignment 4: Binary Trees</div><div class="assign-right"><span class="pill pill-pending">Pending</span><span class="date">Due tomorrow</span></div></div>
+        <div class="assign-row"><div class="assign-text"><span class="course">Engineering Physics</span>Lab report: Optics</div><div class="assign-right"><span class="pill pill-pending">Pending</span><span class="date">Due in 3 days</span></div></div>
+        <div class="assign-row"><div class="assign-text"><span class="course">Technical English</span>Essay draft</div><div class="assign-right"><span class="pill pill-pending">Pending</span><span class="date">Due in 5 days</span></div></div>
+        <div class="assign-row"><div class="assign-text"><span class="course">Engineering Chemistry</span>Quiz 2</div><div class="assign-right"><span class="pill pill-pending">Pending</span><span class="date">Due in 6 days</span></div></div>
+        <div class="assign-row"><div class="assign-text"><span class="course">Computer Networks</span>Assignment 2: Routing</div><div class="assign-right"><span class="pill pill-graded">18 / 20</span><span class="date">Submitted Dec 10</span></div></div>
+        <div class="assign-row"><div class="assign-text"><span class="course">Discrete Mathematics</span>Problem Set 3</div><div class="assign-right"><span class="pill pill-graded">28 / 30</span><span class="date">Submitted Dec 8</span></div></div>
+      </div>
+    </section>
+
+    <!-- Grades -->
+    <section id="grades" class="view">
+      <h1 class="block-title" style="font-size:1.4rem">Grades</h1>
+      <p class="block-sub">Grades recorded so far this semester, by course.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Course</th><th>Credits</th><th>Grade</th><th>Grade points</th></tr></thead>
+        <tbody>
+          <tr><td>Data Structures &amp; Algorithms</td><td>4</td><td>A</td><td>9</td></tr>
+          <tr><td>Engineering Physics</td><td>3</td><td>B+</td><td>8</td></tr>
+          <tr><td>Computer Networks</td><td>4</td><td>A</td><td>9</td></tr>
+          <tr><td>Technical English</td><td>2</td><td>A+</td><td>10</td></tr>
+          <tr><td>Engineering Chemistry</td><td>3</td><td>B</td><td>7</td></tr>
+          <tr><td>Discrete Mathematics</td><td>4</td><td>A</td><td>9</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Overall CGPA</td><td>8.6</td></tr></tfoot>
+      </table></div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="attendance" class="view">
+      <h1 class="block-title" style="font-size:1.4rem">Attendance</h1>
+      <p class="block-sub">Attendance recorded this semester, overall and by course.</p>
+      <div class="attendance-hero"><span class="big">92%</span><span class="small">228 of 248 classes attended</span></div>
+      <div class="panel">
+        <div class="progress-row"><div class="progress-name">Data Structures &amp; Algorithms</div><div class="progress-track"><div class="progress-fill" style="width:95%"></div></div><div class="progress-pct">95%</div></div>
+        <div class="progress-row"><div class="progress-name">Engineering Physics</div><div class="progress-track"><div class="progress-fill" style="width:88%"></div></div><div class="progress-pct">88%</div></div>
+        <div class="progress-row"><div class="progress-name">Computer Networks</div><div class="progress-track"><div class="progress-fill" style="width:93%"></div></div><div class="progress-pct">93%</div></div>
+        <div class="progress-row"><div class="progress-name">Technical English</div><div class="progress-track"><div class="progress-fill" style="width:97%"></div></div><div class="progress-pct">97%</div></div>
+        <div class="progress-row"><div class="progress-name">Engineering Chemistry</div><div class="progress-track"><div class="progress-fill" style="width:85%"></div></div><div class="progress-pct">85%</div></div>
+        <div class="progress-row"><div class="progress-name">Discrete Mathematics</div><div class="progress-track"><div class="progress-fill" style="width:94%"></div></div><div class="progress-pct">94%</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
